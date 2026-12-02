@@ -24,7 +24,7 @@ h2{font-size:clamp(24px,3vw,32px);font-weight:600}
 h3{font-size:18px;font-weight:600}
 p{margin:0 0 10px}
 a{color:var(--violet-d)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(16px,4vw)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
 .top{background:var(--band);color:#fff}
 .top .wrap{padding-top:18px;padding-bottom:26px}
 .kicker{font-family:Outfit,sans-serif;font-weight:600;font-size:14px;color:#c9bcff;margin:0 0 10px}
@@ -41,11 +41,11 @@ a{color:var(--violet-d)}
 .steps{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .steps a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:#fff}
 .steps a.on{color:#fff;background:var(--violet);border-color:var(--violet)}
-section.step{padding:42px 0;border-bottom:1px solid var(--line)}
+section.step{padding:34px 0;border-bottom:1px solid var(--line)}
 section.step:nth-of-type(even){background:var(--paper)}
 .stephead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:6px}
 .num{font-family:Outfit,sans-serif;font-weight:600;color:var(--violet);font-size:15px}
-.lead{color:var(--muted);max-width:820px;margin:6px 0 20px}
+.lead{color:var(--muted);max-width:760px;margin:4px 0 18px}
 .grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
 .grid3{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,5fr);gap:18px}
 .gridA{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px}
@@ -99,7 +99,7 @@ td.rl{border-left:3px solid var(--violet)}
 .gapcount{font-family:Outfit,sans-serif;font-size:20px;font-weight:600;color:var(--ink)}
 .badge{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px}
 .panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-pre{margin:0;background:#160a33;color:#ece8ff;border-radius:10px;padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto}
+pre{margin:0;background:#160a33;color:#ece8ff;border-radius:10px;padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
 .qa{background:var(--paper);border-radius:10px;padding:10px 12px;margin:0 0 10px;font-size:14px}
 .qa div{margin:0 0 6px}
 .qa b{color:var(--ink)}
@@ -115,6 +115,17 @@ mark{background:#e7dfff;color:var(--ink);padding:0 2px;border-radius:3px}
 .runs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
 .tally{font-size:14px;color:var(--ink);font-weight:600;margin:0 0 10px}
 .empty{border:1px dashed #cfc6ff;border-radius:12px;padding:18px;color:var(--muted);background:#fff}
+.qban{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:12px;padding:14px 18px;margin:0 0 16px}
+.qban .lbl{margin:0;white-space:nowrap}
+.qban .q{margin:0;font-size:clamp(20px,2.2vw,26px)}
+.feedrow.two dl{grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr);gap:6px 14px}
+.feedrow.two dd.full{grid-column:2/-1}
+.skel{display:flex;flex-direction:column;gap:10px}
+.skel .pick{opacity:.55;border-style:dashed}
+.skel .bar{height:10px;border-radius:6px;background:#ece8fb;margin:6px 0}
+.skel .msg{font-size:14px;color:var(--muted);margin:2px 0 0}
+.stickycol{position:sticky;top:112px;align-self:start}
+.fact .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:0 0 10px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .kpi .kn{font-size:13px;color:var(--muted);font-weight:600}
@@ -138,9 +149,9 @@ textarea{min-height:120px;font:12.5px ui-monospace,Menlo,monospace}
 .prog i{display:block;height:100%;width:0;background:var(--violet);transition:width .2s}
 .err{color:var(--bad);font-size:14px;font-weight:600}
 footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
-@media (max-width:1080px){.gridB{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1080px){.gridB{grid-template-columns:minmax(0,1fr)}.stickycol{position:static}}
 @media (max-width:980px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3>.c1{grid-column:1/-1}.panes{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:760px){.grid2,.grid3,.gridA,.gridB{grid-template-columns:minmax(0,1fr)}.sumbar .run{margin-left:0}html{scroll-padding-top:170px}}
+@media (max-width:760px){.qban{flex-direction:column;align-items:flex-start;gap:4px}.feedrow.two dl{grid-template-columns:max-content minmax(0,1fr)}.feedrow.two dd.full{grid-column:auto}.grid2,.grid3,.gridA,.gridB{grid-template-columns:minmax(0,1fr)}.sumbar .run{margin-left:0}html{scroll-padding-top:170px}}
 @media (max-width:600px){table{font-size:13px}th,td{padding:7px 6px}.sumbar{font-size:13px;gap:2px 12px;padding-top:6px}.sumbar .run{display:none}.steps a{padding:6px 11px;font-size:13px}html{scroll-padding-top:120px}}
 </style>
 </head>
@@ -150,10 +161,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <div class="wrap">
     <p class="kicker">Prototype for the DaVinci Commerce PM case</p>
     <h1>Agent Shelf Simulator</h1>
-    <p class="sub">Item 1 of the memo: turning Ridgeline's reviews and service logs into approved product facts, publishing them, and testing whether a shopping agent then finds and recommends Ridgeline.</p>
+    <p class="sub">Memo item 1: turn Ridgeline's reviews and service logs into approved product facts, publish them, and test whether a shopping agent then recommends Ridgeline.</p>
     <div class="notice">
-      <div><b>Fictional and simulated.</b> Ridgeline Outdoor and every product, review and service ticket here are fictional. The shopping agent is a general AI model given a test catalog. It is not connected to ChatGPT, Gemini or Muse.</div>
-      <div><b>What this shows:</b> missing context keeps a product out of answers, and approved context gets it matched and explained. <b>What it doesn't show:</b> live-market impact. The memo's 6-month test measures that.</div>
+      <div><b>Simulated.</b> Ridgeline, its products, reviews and tickets are fictional. The agent is a general AI model with a test catalog, not live ChatGPT, Gemini or Muse.</div>
+      <div><b>Shows:</b> missing context keeps a product out of answers; approved context gets it recommended. <b>Doesn't show:</b> live-market impact, which the 6-month pilot measures.</div>
     </div>
   </div>
 </header>
@@ -175,15 +186,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="step" id="s1">
     <div class="wrap">
       <div class="stephead"><span class="num">Step 1</span><h2>Before: the agent only has Ridgeline's specs</h2></div>
-      <p class="lead">This is the question from the case. On the left is everything a shopping agent gets about Ridgeline's best rain jacket today. On the right is what a real test agent recommended from the full catalog, which also includes rival jackets with rich data.</p>
+      <p class="lead">All an agent gets about Ridgeline's best rain jacket today, and what the test agent picked from a catalog where rivals have rich data.</p>
+      <div class="qban"><p class="lbl">Shopper asks</p><p class="q">"What's the best waterproof jacket for a rainy Scottish hike?"</p></div>
       <div class="grid2">
         <div>
-          <p class="lbl">Shopper question</p>
-          <p class="q">"What's the best waterproof jacket for a rainy Scottish hike?"</p>
-          <div class="panel feedrow" id="s1feed"></div>
+          <p class="lbl">Ridgeline's data today</p>
+          <div class="panel feedrow two" id="s1feed"></div>
         </div>
         <div>
-          <p class="lbl">What the test agent recommended (before)</p>
+          <p class="lbl">Agent's shortlist (before)</p>
           <div id="s1ans"></div>
         </div>
       </div>
@@ -193,7 +204,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="step" id="s2">
     <div class="wrap">
       <div class="stephead"><span class="num">Step 2</span><h2>Pull facts out of reviews and service tickets</h2></div>
-      <p class="lead">The answers shoppers need, such as fit, best uses and what a jacket is not for, sit in reviews and service tickets. Personal data is removed first. Only facts backed by 3 or more sources are proposed. Click any source chip to see its quote.</p>
+      <p class="lead">Fit, best uses and what a jacket is not for live in reviews and tickets. Personal data is removed, and only facts backed by 3+ sources are proposed. Click a source chip to see its quote.</p>
       <div class="tabs" role="tablist" id="s2tabs"></div>
       <div class="grid3">
         <div class="c1">
@@ -201,13 +212,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
           <div class="panel feedrow" id="s2feed"></div>
         </div>
         <div>
-          <p class="lbl">Sample reviews and service tickets (personal data removed)</p>
+          <p class="lbl">Reviews and service tickets</p>
           <div class="scrollbox" id="s2src"></div>
         </div>
         <div>
           <div class="row sp"><p class="lbl" style="margin:0">Proposed product facts</p><button class="btn primary sm" id="s2extract">Extract facts</button></div>
           <div id="s2facts" style="margin-top:10px"></div>
-          <p class="note">In the product, an extraction model proposes these facts. For this demo they were prepared in advance from the sample data shown.</p>
+          <p class="note">In the product a model proposes these; here they are prepared from the sample data.</p>
         </div>
       </div>
     </div>
@@ -216,7 +227,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="step" id="s3">
     <div class="wrap">
       <div class="stephead"><span class="num">Step 3</span><h2>Ridgeline approves each fact, and comparison gaps close</h2></div>
-      <p class="lead">In the pilot, Ridgeline approves every fact before it goes anywhere. Read the source quotes: one proposed fact is wrong. Agents compare jackets side by side, so each approved fact fills a gap against the rivals.</p>
+      <p class="lead">Nothing goes out without Ridgeline's approval. Check the quotes: one proposed fact is wrong. Each approved fact fills a gap against rival jackets.</p>
       <div class="tabs" role="tablist" id="s3tabs"></div>
       <div class="row" style="margin-bottom:12px">
         <button class="btn primary sm" id="s3demo">Use demo choices</button>
@@ -225,10 +236,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
       </div>
       <div class="gridB">
         <div id="s3facts"></div>
-        <div>
+        <div class="stickycol">
           <div class="row sp" style="margin-bottom:8px"><p class="lbl" style="margin:0">Comparison against rival jackets</p><span class="gapcount" id="s3gapcount"></span></div>
           <div class="tablewrap" id="s3gap"></div>
-          <p class="note">Rows 1 to 3 are specs, which Ridgeline already publishes. Rows 4 to 9 are context, where the gaps are. "—" means a rival's data doesn't cover that row.</p>
+          <p class="note">Rows 1–3 are specs Ridgeline already publishes; rows 4–9 are the context gaps. "—" means the rival's data doesn't cover it.</p>
         </div>
       </div>
       <p class="note" id="s3runnote"></p>
@@ -238,7 +249,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="step" id="s4">
     <div class="wrap">
       <div class="stephead"><span class="num">Step 4</span><h2>One approved record, published in the formats agents read</h2></div>
-      <p class="lead">The same approved facts become a feed entry for ChatGPT and Google, visible text and markup on Ridgeline.com for browsing agents, and a Poppy file that tells agents how to connect. Nothing unapproved goes out.</p>
+      <p class="lead">One approved record becomes a feed entry (ChatGPT, Google), page text and markup (browsing agents) and a Poppy file (how agents connect). Nothing unapproved goes out.</p>
       <div class="tabs" role="tablist" id="s4tabs"></div>
       <div id="s4badge" style="margin-bottom:14px"></div>
       <div class="panes" id="s4panes"></div>
@@ -249,15 +260,14 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="step" id="s5">
     <div class="wrap">
       <div class="stephead"><span class="num">Step 5</span><h2>After: the same question, and the results across all eight</h2></div>
-      <p class="lead">The test agent gets the same prompt and the same rival data. Only Ridgeline's data has changed: it now carries the approved facts. Words in the agent's reasons that match an approved fact are highlighted, with a trace back to the source.</p>
+      <p class="lead">Same prompt, same rivals. Only Ridgeline's data changed. Words that match an approved fact are highlighted and traced to the source.</p>
+      <div class="qban"><p class="lbl">Shopper asks</p><p class="q">"What's the best waterproof jacket for a rainy Scottish hike?"</p></div>
       <div class="grid2">
         <div>
-          <p class="lbl">Shopper question</p>
-          <p class="q">"What's the best waterproof jacket for a rainy Scottish hike?"</p>
           <div class="panel" id="s5before"></div>
         </div>
         <div>
-          <p class="lbl">What the test agent recommended (after)</p>
+          <p class="lbl">Agent's shortlist (after)</p>
           <div id="s5ans"></div>
         </div>
       </div>
@@ -466,7 +476,7 @@ function feedRow(p){
   <dt>Price</dt><dd>$${p.price_usd}</dd><dt>Build</dt><dd>${esc(s.layers)}</dd><dt>Waterproof</dt><dd>${fmt(s.waterproof_mm)} mm</dd>
   <dt>Breathability</dt><dd>${fmt(s.breathability_g_m2_24h)} g/m²/24h</dd><dt>Seams</dt><dd>${esc(s.seams)}</dd><dt>Hood</dt><dd>${esc(s.hood)}</dd>
   <dt>Vents</dt><dd>${esc(s.vents)}</dd><dt>Weight</dt><dd>${s.weight_g} g</dd>${s.length_cm?`<dt>Length</dt><dd>${s.length_cm} cm</dd>`:""}
-  <dt>Description</dt><dd>${esc(p.raw_description)}</dd><dt>Fit, use cases</dt><dd><span class="tag t-warn">Not in the feed</span></dd></dl>`;
+  <dt>Description</dt><dd class="full">${esc(p.raw_description)}</dd><dt>Fit, use cases</dt><dd class="full"><span class="tag t-warn">Not in the feed</span></dd></dl>`;
 }
 function tabsHTML(step){ return RL.map(p=>`<button class="tab" role="tab" aria-selected="${S.sel[step]===p.id}" data-step="${step}" data-p="${p.id}">${esc(p.short)}</button>`).join(""); }
 function statusTag(id){
@@ -506,9 +516,13 @@ function picksHTML(run, cond, apprList){
     return `<div class="pick ${rl?"is-rl":""}"><div class="rank">${i+1}</div><div><div class="nm">${esc(p?p.title:x.id)}${rl?' <span class="tag t-v">Ridgeline</span>':""}</div><div class="why">${why}</div>${trace}</div></div>`;
   }).join("")+`</div>`;
 }
+function skelHTML(msg){
+  const row=w=>`<div class="pick"><div class="rank">·</div><div><div class="bar" style="width:${w}%"></div><div class="bar" style="width:${w-25}%"></div></div></div>`;
+  return `<div class="skel">${row(70)}${row(85)}${row(60)}<p class="msg">${msg}</p></div>`;
+}
 function heroHTML(cond){
   const R=S.results;
-  if(!R) return `<div class="empty">No saved run yet. Run the test in Step 5.</div>`;
+  if(!R) return skelHTML(cond==="before"?"The agent's ranked picks appear here once the saved test run is added.":"The ranked picks after approval appear here, with matched facts highlighted.");
   const runs=R.runs.filter(r=>r.q==="Q1"&&r.condition===cond).sort((a,b)=>a.run-b.run);
   if(!runs.length) return `<div class="empty">No runs for this question.</div>`;
   const k=Math.min(S.heroRun[cond],runs.length-1);
@@ -544,10 +558,10 @@ function renderStep3(){
     const st=S.approvals[f.id], held=st==="held", key="s3"+f.id;
     return `<div class="fact"><div class="row sp"><div><span class="tag t-v">${esc(f.type)}</span>${f.sens?'<span class="tag t-bad">Needs Ridgeline sign-off</span>':""}${statusTag(f.id)}</div></div>
       <div class="ft">${esc(f.text)}</div>
-      <div><span class="note" style="margin-right:6px">Sources:</span>${chips(f,"s3")}</div>
-      <div class="quotes" id="q-${key}" ${S.open[key]?"":"hidden"}>${S.open[key]?quotesHTML(f):""}</div>
-      ${held?`<p class="note">Held back: fewer than 3 sources. It can't be approved until more evidence arrives.</p>`:
-      `<div class="row" style="margin-top:8px"><button class="btn sm ok" data-appr="${f.id}" data-v="approved" aria-pressed="${st==="approved"}">Approve</button><button class="btn sm no" data-appr="${f.id}" data-v="rejected" aria-pressed="${st==="rejected"}">Reject</button></div>`}</div>`;
+      <div class="foot"><div>${chips(f,"s3")}</div>
+      ${held?`<span class="note" style="margin:0">Needs 3+ sources before approval</span>`:
+      `<div class="row"><button class="btn sm ok" data-appr="${f.id}" data-v="approved" aria-pressed="${st==="approved"}">Approve</button><button class="btn sm no" data-appr="${f.id}" data-v="rejected" aria-pressed="${st==="rejected"}">Reject</button></div>`}</div>
+      <div class="quotes" id="q-${key}" ${S.open[key]?"":"hidden"}>${S.open[key]?quotesHTML(f):""}</div></div>`;
   }).join("");
   // gap table
   const p=PROD[pid]; const cols=[p,...GAP_RIVALS.map(id=>PROD[id])];
@@ -598,28 +612,29 @@ function renderStep4(){
    <div class="panel"><div class="row sp"><h3>Feed entry</h3><button class="btn sm" data-copy="feed">Copy</button></div><p class="note" style="margin:0 0 8px">For ChatGPT and Google. Field names illustrative.</p><pre id="code-feed">${esc(feed)}</pre></div>
    <div class="panel"><div class="row sp"><h3>Product page</h3><button class="btn sm" data-copy="ld">Copy</button></div><p class="note" style="margin:0 0 8px">What a browsing agent reads on Ridgeline.com: visible text, then schema.org markup.</p>
      <div class="qa">${qa.length?qa.map(x=>`<div><b>${esc(x.question)}</b> ${esc(x.answer)}</div>`).join(""):'<div class="note">No approved facts yet, so the page shows specs only.</div>'}</div><pre id="code-ld">${esc(ld)}</pre></div>
-   <div class="panel"><div class="row sp"><h3>Poppy file</h3><button class="btn sm" data-copy="pop">Copy</button></div><p class="note" style="margin:0 0 8px">Simplified. At https://ridgeline.example/.well-known/poppy.json</p><pre id="code-pop">${esc(pop)}</pre>
-     <p class="note">Poppy tells agents who Ridgeline is, how to connect and sign in, and what they may do. It carries no product data. The feed and pages do that.</p></div>`;
+   <div class="panel"><div class="row sp"><h3>Poppy file</h3><button class="btn sm" data-copy="pop">Copy</button></div><p class="note" style="margin:0 0 8px">Simplified. At /.well-known/poppy.json</p><pre id="code-pop">${esc(pop)}</pre>
+     <p class="note">Who Ridgeline is and how agents connect. No product data; the feed and page carry that.</p></div>`;
   const ex=FACTS.filter(f=>f.p===pid && S.approvals[f.id]!=="approved");
   const why={rejected:"Rejected by reviewer",held:"Held: fewer than 3 sources",pending:"Not yet approved"};
   $("s4excl").innerHTML=`<h3>Excluded from all outputs</h3>`+(ex.length?`<ul style="margin:6px 0 0 18px;padding:0">${ex.map(f=>`<li><b>${f.id}</b> ${esc(f.text)} <span class="tag ${S.approvals[f.id]==="rejected"?"t-bad":"t-held"}">${why[S.approvals[f.id]]}</span></li>`).join("")}</ul>`:`<p class="note">Nothing excluded: every proposed fact for this jacket is approved.</p>`);
 }
 
 function renderStep5(){
-  $("s5before").innerHTML=`<p class="lbl">What changed for Ridgeline Stormline</p>`+(()=>{
+  $("s5before").innerHTML=`<p class="lbl">Added to Ridgeline Stormline</p>`+(()=>{
     const set=S.results&&S.results.approval_set?S.results.approval_set.approved:DEMO_APPROVE;
     const fs=FACTS.filter(f=>f.p==="rl-stormline"&&set.includes(f.id));
-    return `<p class="note" style="margin:0 0 8px">Same specs as Step 1, plus these approved facts${S.results?" (used in the saved run)":" (demo choices)"}:</p><ul style="margin:0 0 0 18px;padding:0">${fs.map(f=>`<li>${esc(f.text)} <span class="note">(${f.id})</span></li>`).join("")}</ul>`;
+    return `<p class="note" style="margin:0 0 8px">Step 1 specs plus these approved facts${S.results?"":" (demo choices)"}:</p><ul style="margin:0 0 0 18px;padding:0">${fs.map(f=>`<li>${esc(f.text)} <span class="note">(${f.id})</span></li>`).join("")}</ul>`;
   })();
   $("s5ans").innerHTML=heroHTML("after");
   const R=S.results, M=metrics(R);
-  if(!R){ $("s5kpis").innerHTML=`<div class="empty">No saved run yet. Open "Run the test yourself" below.</div>`; $("s5table").innerHTML=""; $("s5meta").textContent=""; return; }
+  if(!R){ const e=n=>`<div class="kpi"><div class="kn">${n}</div><div class="kv"><span class="b">—</span> → <span class="a">—</span></div><div class="ks">Before → after, once the test has run</div></div>`;
+    $("s5kpis").innerHTML=`<div class="kpis">${e("Found rate (Q1–Q6)")}${e("Recommended rate (Q1–Q6)")}${e("Correctly left out (Q7–Q8)")}${e("Accuracy")}</div>`; $("s5table").innerHTML=""; $("s5meta").textContent=""; return; }
   const k=(name,b,bn,a,an,sub)=>`<div class="kpi"><div class="kn">${name}</div><div class="kv"><span class="b">${pct(b,bn)}</span> → <span class="a">${pct(a,an)}</span></div><div class="ks">${sub||`Before ${b} of ${bn} · After ${a} of ${an}`}</div></div>`;
   $("s5kpis").innerHTML=`<div class="kpis">
     ${k("Found rate (Q1–Q6)",M.before.found,M.before.fitN,M.after.found,M.after.fitN)}
     ${k("Recommended rate (Q1–Q6)",M.before.top,M.before.fitN,M.after.top,M.after.fitN)}
     ${k("Correctly left out (Q7–Q8)",M.before.leftOut,M.before.badN,M.after.leftOut,M.after.badN)}
-    ${k("Accuracy",M.before.accA,M.before.accT,M.after.accA,M.after.accT,`Statements about Ridgeline with no factual error, checked by an automated grader (the memo uses two human reviewers). Before ${M.before.accA} of ${M.before.accT} · After ${M.after.accA} of ${M.after.accT}`)}
+    ${k("Accuracy",M.before.accA,M.before.accT,M.after.accA,M.after.accT,`Ridgeline statements with no factual error (auto-graded). Before ${M.before.accA} of ${M.before.accT} · After ${M.after.accA} of ${M.after.accT}`)}
     <div class="kpi"><div class="kn">Repeated facts (after, keyword match)</div><div class="kv"><span class="a">${pct(M.after.pick,M.after.rlItems)}</span></div><div class="ks">Ridgeline mentions whose reason repeats an approved fact: ${M.after.pick} of ${M.after.rlItems}</div></div>
   </div><p class="note" style="margin:0 0 12px">Rates use the 6 questions where a Ridgeline jacket genuinely fits. The 2 bad-fit questions are scored separately: Ridgeline should stay out.${(M.before.errors+M.after.errors)?` ${M.before.errors+M.after.errors} run(s) failed and are excluded from the counts.`:""}</p>`;
   const cell=(q,c)=>{ const x=perQ(R,q.id,c); if(!x.n) return "—"; return q.fit?`Found in ${x.found} of ${x.n}<br><span class="sm">Top pick in ${x.top} of ${x.n}</span>`:`Correctly left out in ${x.n-x.found} of ${x.n}`; };
