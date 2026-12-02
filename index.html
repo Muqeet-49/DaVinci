@@ -249,7 +249,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px}
   <section class="step" id="s4">
     <div class="wrap">
       <div class="stephead"><span class="num">Step 4</span><h2>One approved record, published in the formats agents read</h2></div>
-      <p class="lead">One approved record becomes a feed entry (ChatGPT, Google), page text and markup (browsing agents) and a Poppy file (how agents connect). Nothing unapproved goes out.</p>
+      <p class="lead">One approved record becomes a feed entry (ChatGPT, Google), page text and markup (browsing agents) and a Poppy file (how agents connect), plus a check that browsing agents can get in. Nothing unapproved goes out.</p>
       <div class="tabs" role="tablist" id="s4tabs"></div>
       <div id="s4badge" style="margin-bottom:14px"></div>
       <div class="panes" id="s4panes"></div>
@@ -555,7 +555,7 @@ function renderStep3(){
   const pid=S.sel.s3;
   $("s3tabs").innerHTML=tabsHTML("s3");
   const a=FACTS.filter(f=>S.approvals[f.id]==="approved").length, r=FACTS.filter(f=>S.approvals[f.id]==="rejected").length;
-  $("s3count").textContent=`${a} approved · ${r} rejected · ${HELD.length} held · ${FACTS.length-a-r-HELD.length} pending (all three jackets)`;
+  $("s3count").textContent=`${a} approved · ${r} rejected · ${HELD.length} held · ${FACTS.length-a-r-HELD.length} pending, across all 3 jackets`;
   $("s3facts").innerHTML=FACTS.filter(f=>f.p===pid).map(f=>{
     const st=S.approvals[f.id], held=st==="held", key="s3"+f.id;
     return `<div class="fact"><div class="row sp"><div><span class="tag t-v">${esc(f.type)}</span>${f.sens?'<span class="tag t-bad">Needs Ridgeline sign-off</span>':""}${statusTag(f.id)}</div></div>
@@ -601,7 +601,7 @@ function buildLD(p,appr){
     weight:{"@type":"QuantitativeValue",value:p.specs.weight_g,unitCode:"GRM"},
     offers:{"@type":"Offer",price:p.price_usd.toFixed(2),priceCurrency:"USD",availability:"https://schema.org/InStock"},additionalProperty:props};
 }
-const POPPY={poppy:"1.0",organization:{name:"Ridgeline Outdoor",website:"https://ridgeline.example"},interfaces:{web:"https://ridgeline.example",product_feed:"https://ridgeline.example/feeds/products.json"},agent_access:{browse_products:"any agent",ask_product_questions:"any agent",view_orders:"after customer sign-in",place_orders:"with customer approval"},sign_in:{method:"OAuth",metadata:"https://ridgeline.example/.well-known/oauth-authorization-server"}};
+const POPPY={protocol_version:"1.0",organization:{name:"Ridgeline Outdoor",domain:"ridgeline.example"},web:{browser_session_endpoint:"https://ridgeline.example/poppy/browser-session"},auth:{scopes:{"orders:read":"See your Ridgeline orders and returns","orders:create":"Place an order you have approved"},scope_hints:{"orders:read":{changes:"none",personal_data:true},"orders:create":{changes:"irreversible",personal_data:true}}}};
 function renderStep4(){
   const pid=S.sel.s4, p=PROD[pid], appr=approvedFor(pid);
   $("s4tabs").innerHTML=tabsHTML("s4");
@@ -615,7 +615,7 @@ function renderStep4(){
    <div class="panel"><div class="row sp"><h3>Product page</h3><button class="btn sm" data-copy="ld">Copy</button></div><p class="note" style="margin:0 0 8px">What a browsing agent reads on Ridgeline.com: visible text, then schema.org markup.</p>
      <div class="qa">${qa.length?qa.map(x=>`<div><b>${esc(x.question)}</b> ${esc(x.answer)}</div>`).join(""):'<div class="note">No approved facts yet, so the page shows specs only.</div>'}</div><pre id="code-ld">${esc(ld)}</pre></div>
    <div class="panel"><div class="row sp"><h3>Poppy file</h3><button class="btn sm" data-copy="pop">Copy</button></div><p class="note" style="margin:0 0 8px">Simplified. At /.well-known/poppy.json</p><pre id="code-pop">${esc(pop)}</pre>
-     <p class="note">Who Ridgeline is and how agents connect. No product data; the feed and page carry that.</p></div>`;
+     <p class="note">Poppy 1.0 fields: who Ridgeline is, the website channel and sign-in scopes. No product data; the feed and page carry that.</p></div>`;
   const ex=FACTS.filter(f=>f.p===pid && S.approvals[f.id]!=="approved");
   const why={rejected:"Rejected by reviewer",held:"Held: fewer than 3 sources",pending:"Not yet approved"};
   $("s4excl").innerHTML=`<h3>Excluded from all outputs</h3>`+(ex.length?`<ul style="margin:6px 0 0 18px;padding:0">${ex.map(f=>`<li><b>${f.id}</b> ${esc(f.text)} <span class="tag ${S.approvals[f.id]==="rejected"?"t-bad":"t-held"}">${why[S.approvals[f.id]]}</span></li>`).join("")}</ul>`:`<p class="note">Nothing excluded: every proposed fact for this jacket is approved.</p>`);
